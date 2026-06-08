@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Doylers Workout Plan</title>
+    <style>
+        /* --- MODERN CSS STYLES --- */
+        :root {
+            --primary: #FF5A1F; /* Fresh Vibrant Orange */
+            --primary-hover: #E04D16;
+            --secondary: #3B82F6; /* Clean Modern Blue */
+            --bg-body: #F4F6F8; /* Soft Light Gray */
+            --bg-card: #FFFFFF;
+            --text-main: #1F2937;
+            --text-muted: #6B7280;
+            --border-light: #E5E7EB;
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+            --radius-lg: 16px;
+            --radius-md: 10px;
+            --radius-sm: 6px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            margin: 0;
+            padding: 15px 10px;
+            overscroll-behavior-y: none;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding-bottom: 30px;
+        }
+
+        /* Typography & Headers */
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-top: 10px;
+        }
+
+        h1 { 
+            margin: 0; 
+            font-size: 1.8rem; 
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, var(--primary), #FF8A50);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        p.subtitle { 
+            margin: 4px 0 0; 
+            color: var(--text-muted); 
+            font-size: 0.9rem; 
+            font-weight: 500;
+        }
+
+        /* Cards */
+        .card {
+            background-color: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(0,0,0,0.02);
+        }
+
+        .section-title { 
+            font-size: 1.05rem; 
+            font-weight: 700; 
+            margin: 0 0 12px 0;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Controls (Selects) */
+        .controls {
+            display: flex;
+            gap: 10px;
+        }
+        
+        select {
+            flex: 1;
+            padding: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-main);
+            background-color: var(--bg-body);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            outline: none;
+            appearance: none;
+            text-align: center;
+        }
+        
+        select:focus {
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+        }
+
+        /* Cardio Inputs */
+        .cardio-inputs { 
+            display: flex; 
+            gap: 8px; 
+        }
+        
+        .cardio-input-group { 
+            display: flex; 
+            flex-direction: column; 
+            flex: 1; 
+        }
+        
+        .cardio-input-group label { 
+            font-size: 0.75rem; 
+            margin-bottom: 4px; 
+            font-weight: 600; 
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .cardio-input-group input, .cardio-input-group select { 
+            padding: 10px 4px; 
+            border: 1px solid var(--border-light); 
+            border-radius: var(--radius-sm); 
+            text-align: center; 
+            font-weight: 600; 
+            font-size: 1rem;
+            background: var(--bg-card);
+            color: var(--text-main);
+            width: 100%;
+            box-sizing: border-box;
+            transition: all 0.2s;
+        }
+
+        .cardio-input-group input:focus {
+            border-color: var(--secondary);
+            outline: none;
+        }
+
+        /* Table Design */
+        .table-container {
+            overflow: hidden;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-light);
+        }
+
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            table-layout: fixed; 
+        }
+        
+        th { 
+            background: #F8FAFC; 
+            color: var(--text-muted); 
+            padding: 10px 4px; 
+            font-size: 0.75rem; 
+            text-align: center;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--border-light);
+        }
+        
+        td { 
+            padding: 10px 2px; 
+            border-bottom: 1px solid var(--border-light); 
+            text-align: center; 
+            vertical-align: middle;
+        }
+        
+        tr:last-child td { border-bottom: none; }
+        
+        th:nth-child(1) { width: 34%; text-align: left; padding-left: 10px;}
+        th:nth-child(2), th:nth-child(3), th:nth-child(4) { width: 11%; }
+        th:nth-child(5) { width: 16%; }
+        th:nth-child(6) { width: 16%; }
+
+        .ex-name { 
+            font-size: 0.8rem; 
+            font-weight: 600; 
+            text-align: left; 
+            padding-left: 10px; 
+            line-height: 1.3; 
+            color: var(--text-main);
+        }
+
+        input[type="checkbox"] { 
+            transform: scale(1.3); 
+            cursor: pointer; 
+            accent-color: var(--primary); 
+            margin: 0;
+        }
+
+        input.input-box { 
+            width: 90%; 
+            padding: 8px 0; 
+            text-align: center; 
+            border: 1px solid var(--border-light); 
+            border-radius: var(--radius-sm); 
+            font-size: 0.95rem; 
+            font-weight: 600;
+            background: var(--bg-body);
+            color: var(--text-main);
+        }
+
+        input.input-box:focus {
+            border-color: var(--primary);
+            background: var(--bg-card);
+            outline: none;
+        }
+
+        /* Supplements & Notes */
+        .supp-grid { 
+            display: grid; 
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 10px; 
+            margin-bottom: 15px; 
+        }
+
+        .supp-item label { 
+            display: block; 
+            font-weight: 600; 
+            font-size: 0.75rem; 
+            margin-bottom: 6px; 
+            text-align: center;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .supp-item input { 
+            width: 100%; 
+            padding: 10px 0; 
+            border: 1px solid var(--border-light); 
+            border-radius: var(--radius-sm); 
+            text-align: center; 
+            box-sizing: border-box; 
+            font-size: 1rem;
+            font-weight: 600;
+            background: var(--bg-body);
+        }
+
+        textarea { 
+            width: 100%; 
+            height: 80px; 
+            padding: 12px; 
+            border: 1px solid var(--border-light); 
+            border-radius: var(--radius-sm); 
+            box-sizing: border-box; 
+            font-family: inherit; 
+            font-size: 0.95rem;
+            background: var(--bg-body);
+            color: var(--text-main);
+            resize: none;
+        }
+
+        textarea:focus, .supp-item input:focus {
+            border-color: var(--secondary);
+            outline: none;
+            background: var(--bg-card);
+        }
+
+        /* Button */
+        .btn-gmail {
+            background: linear-gradient(135deg, var(--primary), #FF7A33);
+            color: white;
+            font-size: 1.15rem;
+            font-weight: 700;
+            padding: 18px 0;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: var(--shadow-md);
+            width: 100%;
+            display: block;
+            margin-top: 10px;
+            transition: transform 0.1s, box-shadow 0.1s;
+        }
+        
+        .btn-gmail:active { 
+            transform: translateY(2px); 
+            box-shadow: var(--shadow-sm); 
+        }
+
+        /* Helper Classes */
+        .hidden { display: none !important; }
+        .cardio-message { 
+            text-align: center; 
+            padding: 20px; 
+            color: var(--text-muted); 
+            font-weight: 500;
+            background: var(--bg-body); 
+            border-radius: var(--radius-md);
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Doylers Plan</h1>
+        <p class="subtitle">Strength, Power & Endurance</p>
+    </header>
+
+    <!-- Controls -->
+    <div class="card controls">
+        <select id="weekSelect"></select>
+        <select id="daySelect">
+            <option value="1">Day 1: Chest & Tri</option>
+            <option value="2">Day 2: Back & Bi</option>
+            <option value="3">Day 3: Shoulders</option>
+            <option value="4">Day 4: Cardio</option>
+        </select>
+    </div>
+
+    <!-- Cardio Box 1 -->
+    <div id="cardioBox1" class="card">
+        <h3 class="section-title">🏃 Session 1</h3>
+        <div class="cardio-inputs">
+            <div class="cardio-input-group" style="flex:1.5;">
+                <label>Type</label>
+                <select id="cardioType1">
+                    <option value="Run">Run</option>
+                    <option value="Bike">Bike</option>
+                    <option value="Swim">Swim</option>
+                    <option value="Walk">Walk</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            <div class="cardio-input-group">
+                <label>Km</label>
+                <input type="number" id="cardioKm1" placeholder="0" step="0.1" inputmode="decimal">
+            </div>
+            <div class="cardio-input-group">
+                <label>Mins</label>
+                <input type="number" id="cardioTime1" placeholder="0" inputmode="decimal">
+            </div>
+        </div>
+    </div>
+
+    <!-- Cardio Box 2 -->
+    <div id="cardioBox2" class="card hidden">
+        <h3 class="section-title">🚴 Session 2</h3>
+        <div class="cardio-inputs">
+            <div class="cardio-input-group" style="flex:1.5;">
+                <label>Type</label>
+                <select id="cardioType2">
+                    <option value="Run">Run</option>
+                    <option value="Bike">Bike</option>
+                    <option value="Swim">Swim</option>
+                    <option value="Walk">Walk</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            <div class="cardio-input-group">
+                <label>Km</label>
+                <input type="number" id="cardioKm2" placeholder="0" step="0.1" inputmode="decimal">
+            </div>
+            <div class="cardio-input-group">
+                <label>Mins</label>
+                <input type="number" id="cardioTime2" placeholder="0" inputmode="decimal">
+            </div>
+        </div>
+    </div>
+
+    <!-- Cardio Box 3 -->
+    <div id="cardioBox3" class="card hidden">
+        <h3 class="section-title">🏊 Session 3</h3>
+        <div class="cardio-inputs">
+            <div class="cardio-input-group" style="flex:1.5;">
+                <label>Type</label>
+                <select id="cardioType3">
+                    <option value="Run">Run</option>
+                    <option value="Bike">Bike</option>
+                    <option value="Swim">Swim</option>
+                    <option value="Walk">Walk</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            <div class="cardio-input-group">
+                <label>Km</label>
+                <input type="number" id="cardioKm3" placeholder="0" step="0.1" inputmode="decimal">
+            </div>
+            <div class="cardio-input-group">
+                <label>Mins</label>
+                <input type="number" id="cardioTime3" placeholder="0" inputmode="decimal">
+            </div>
+        </div>
+    </div>
+
+    <!-- Lifting Table -->
+    <div id="liftingCard" class="card">
+        <h3 class="section-title" id="dayTitle">Day 1: Lifting</h3>
+        <div class="table-container" id="liftingTableContainer">
+            <table id="workoutTable">
+                <thead>
+                    <tr>
+                        <th>Exercise</th>
+                        <th>S1</th>
+                        <th>S2</th>
+                        <th>S3</th>
+                        <th>Kg</th>
+                        <th>Reps</th>
+                    </tr>
+                </thead>
+                <tbody id="exerciseList"></tbody>
+            </table>
+        </div>
+        <!-- Placeholder Message -->
+        <div id="cardioMessage" class="cardio-message hidden">
+            No lifting scheduled today.<br>Focus on your cardio & recovery!
+        </div>
+    </div>
+
+    <!-- Supplements & Notes -->
+    <div class="card">
+        <h3 class="section-title">💊 Supplements & Notes</h3>
+        <div class="supp-grid">
+            <div class="supp-item"><label>Protein</label><input type="number" id="protein" placeholder="g" inputmode="decimal"></div>
+            <div class="supp-item"><label>Creatine</label><input type="number" id="creatine" placeholder="g" inputmode="decimal"></div>
+            <div class="supp-item"><label>BCAA</label><input type="number" id="bcaa" placeholder="g" inputmode="decimal"></div>
+        </div>
+        <textarea id="notes" placeholder="How did the session feel?"></textarea>
+    </div>
+
+    <button class="btn-gmail" id="sendBtn">Send to Gmail</button>
+</div>
+
+<script>
+    // --- 1. SETUP DATA ---
+    const weeks = 12;
+    const workouts = {
+        1: {
+            name: "Chest & Triceps",
+            moves: [
+                "Barbell Bench Press", "Incline DB Press", "Cable Chest Flys",
+                "Tricep Pushdowns", "Skullcrushers (EZ)", "DB Overhead Ext"
+            ]
+        },
+        2: {
+            name: "Back & Biceps",
+            moves: [
+                "Wide Lat Pulldown", "Bent Over Row", "Seated Cable Row",
+                "Barbell Curls", "DB Hammer Curls", "Cable Bicep Curls"
+            ]
+        },
+        3: {
+            name: "Shoulders & Power",
+            moves: [
+                "Overhead Press", "DB Lateral Raises", "Barbell Push Press",
+                "Cable Face Pulls", "DB Shrugs", "Front Plate Raises"
+            ]
+        },
+        4: {
+            name: "Cardio Focus",
+            moves: [] // Empty list signifies Cardio Day
+        }
+    };
+
+    // --- 2. INITIALIZE PAGE ---
+    document.addEventListener('DOMContentLoaded', function() {
+        const weekSelect = document.getElementById('weekSelect');
+        const daySelect = document.getElementById('daySelect');
+        const sendBtn = document.getElementById('sendBtn');
+        
+        // Fill Weeks
+        for(let i=1; i<=weeks; i++) {
+            let opt = document.createElement('option');
+            opt.value = i;
+            opt.text = "Week " + i;
+            weekSelect.appendChild(opt);
+        }
+
+        // Listeners
+        daySelect.addEventListener('change', renderWorkout);
+        sendBtn.addEventListener('click', sendToGmailApp);
+
+        // Initial Render
+        renderWorkout();
+    });
+
+    // --- 3. RENDER FUNCTION ---
+    function renderWorkout() {
+        const dayVal = parseInt(document.getElementById('daySelect').value);
+        const data = workouts[dayVal];
+        
+        const tableContainer = document.getElementById('liftingTableContainer');
+        const cardioMsg = document.getElementById('cardioMessage');
+        const tbody = document.getElementById('exerciseList');
+        const dayTitle = document.getElementById('dayTitle');
+        
+        // Update Title
+        dayTitle.innerText = `🏋️ ${data.name}`;
+        
+        // --- Cardio Box Visibility Logic ---
+        const box1 = document.getElementById('cardioBox1');
+        const box2 = document.getElementById('cardioBox2');
+        const box3 = document.getElementById('cardioBox3');
+
+        resetCardioInputs();
+
+        if (dayVal === 4) {
+            // Day 4: Show 3 cardio boxes, Hide Table
+            box1.classList.remove('hidden');
+            box2.classList.remove('hidden');
+            box3.classList.remove('hidden');
+            tableContainer.classList.add('hidden');
+            cardioMsg.classList.remove('hidden');
+            dayTitle.innerText = `🏃 Mixed Cardio`;
+        } else {
+            // Days 1-3: Show only Box 1, Show Table
+            box1.classList.remove('hidden');
+            box2.classList.add('hidden');
+            box3.classList.add('hidden');
+            tableContainer.classList.remove('hidden');
+            cardioMsg.classList.add('hidden');
+            
+            // Rebuild Table Rows
+            tbody.innerHTML = "";
+            data.moves.forEach((move, i) => {
+                let row = `
+                    <tr>
+                        <td class="ex-name">${move}</td>
+                        <td><input type="checkbox" id="chk_${i}_1"></td>
+                        <td><input type="checkbox" id="chk_${i}_2"></td>
+                        <td><input type="checkbox" id="chk_${i}_3"></td>
+                        <td><input type="number" class="input-box" id="w_${i}" inputmode="decimal"></td>
+                        <td><input type="number" class="input-box" id="r_${i}" inputmode="decimal"></td>
+                    </tr>`;
+                tbody.innerHTML += row;
+            });
+        }
+    }
+
+    function resetCardioInputs() {
+        for(let i=1; i<=3; i++) {
+            document.getElementById(`cardioType${i}`).value = "Run";
+            document.getElementById(`cardioKm${i}`).value = "";
+            document.getElementById(`cardioTime${i}`).value = "";
+        }
+    }
+
+    // --- 4. EMAIL APP FUNCTION ---
+    function sendToGmailApp() {
+        const week = document.getElementById('weekSelect');
+        const day = document.getElementById('daySelect');
+        const weekTxt = week.options[week.selectedIndex].text;
+        const dayTxt = day.options[day.selectedIndex].text;
+
+        // --- GATHER CARDIO DATA ---
+        let cardioText = "";
+        for(let i=1; i<=3; i++) {
+            const type = document.getElementById(`cardioType${i}`).value;
+            const km = document.getElementById(`cardioKm${i}`).value;
+            const time = document.getElementById(`cardioTime${i}`).value;
+
+            if(km || time) {
+                cardioText += `Session ${i}: ${type} | ${km}km | ${time}mins\n`;
+            }
+        }
+        if(cardioText === "") cardioText = "No cardio logged.\n";
+
+        const protein = document.getElementById('protein').value || "0";
+        const creatine = document.getElementById('creatine').value || "0";
+        const bcaa = document.getElementById('bcaa').value || "0";
+        const notes = document.getElementById('notes').value || "-";
+
+        let details = "";
+        
+        // Only loop lifting rows if table is visible
+        if (!document.getElementById('liftingTableContainer').classList.contains('hidden')) {
+            const rows = document.querySelectorAll("#exerciseList tr");
+            rows.forEach((row, i) => {
+                const moveName = row.cells[0].innerText;
+                const w = document.getElementById(`w_${i}`).value;
+                const r = document.getElementById(`r_${i}`).value;
+                const s1 = document.getElementById(`chk_${i}_1`).checked ? "X" : "-";
+                const s2 = document.getElementById(`chk_${i}_2`).checked ? "X" : "-";
+                const s3 = document.getElementById(`chk_${i}_3`).checked ? "X" : "-";
+                
+                if(w || r || s1 === "X") {
+                    details += `${moveName}\nSets:[${s1}][${s2}][${s3}] W:${w} R:${r}\n\n`;
+                }
+            });
+            if(details === "") details = "No lifting data entered.\n";
+        } else {
+            details = "Cardio Focus Day - No weights logged.\n";
+        }
+
+        const subject = `Doylers Workout: ${weekTxt} - ${dayTxt}`;
+        const rawBody = `DOYLERS WORKOUT PLAN
+-------------------
+📅 ${weekTxt} | ${dayTxt}
+
+🏃 CARDIO:
+${cardioText}
+🏋️ EXERCISES:
+${details}
+-------------------
+💊 SUPPLEMENTS:
+Protein: ${protein}g
+Creatine: ${creatine}g
+BCAA: ${bcaa}g
+
+📝 NOTES:
+${notes}`;
+
+        const safeBody = encodeURIComponent(rawBody.replace(/\n/g, "\r\n"));
+        const safeSubject = encodeURIComponent(subject);
+        const recipient = "aarondoyler@gmail.com";
+
+        window.location.href = `mailto:${recipient}?subject=${safeSubject}&body=${safeBody}`;
+    }
+</script>
+
+</body>
+</html>
